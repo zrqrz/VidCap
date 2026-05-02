@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #ffffff;
+  color: #1a1a2e;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] md:text-xs font-semibold tracking-[0.22em] uppercase text-primary;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3.5 font-semibold text-white shadow-elevated transition hover:opacity-90;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border font-semibold text-foreground transition hover:border-primary/30 hover:bg-muted hover:text-primary;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .pill-emerald {
+    @apply pill bg-emerald-100 text-emerald-700;
+  }
+  .pill-amber {
+    @apply pill bg-amber-100 text-amber-800;
+  }
+  .pill-violet {
+    @apply pill bg-primary/10 text-primary;
+  }
+  .pill-sky {
+    @apply pill bg-sky-100 text-sky-700;
+  }
+  .container-narrow {
+    @apply max-w-6xl mx-auto px-5 sm:px-8;
+  }
+  .card {
+    @apply rounded-2xl border border-border bg-white shadow-card;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #7c3aed 0%, #06b6d4 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(237, 233, 254, 0.55) 0%,
+      rgba(237, 233, 254, 1) 50%,
+      rgba(237, 233, 254, 0.55) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+}
